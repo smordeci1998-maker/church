@@ -813,6 +813,76 @@
           "sunday",
           "special"
         ]
+      },
+      {
+        "id": "desc-open-16",
+        "text": "Welcome to this time of worship. We're thankful you are joining us.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-17",
+        "text": "We're gathering in faith today, and we're glad you're part of it.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-18",
+        "text": "Thank you for joining our livestream. There's a place for you here.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-19",
+        "text": "May this be a meaningful pause in your day. Welcome to worship.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-20",
+        "text": "It's a joy to share this time of worship with you.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
       }
     ],
     "invitation": [
@@ -1015,6 +1085,76 @@
       {
         "id": "desc-invite-15",
         "text": "Thank you for being part of this community, online and beyond.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-16",
+        "text": "Whether near or far, we invite you to join in and worship with us.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-17",
+        "text": "You're welcome to participate in the prayers, music, and message.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-18",
+        "text": "If you're looking for a church community, we'd be glad to connect.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-19",
+        "text": "Share the livestream so others can be part of today's gathering.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-20",
+        "text": "Let us come together in faith, even across the miles.",
         "backgroundIdeas": [
           "welcome",
           "community",
@@ -1282,6 +1422,86 @@
           "prayer",
           "special"
         ]
+      },
+      {
+        "id": "desc-encourage-16",
+        "text": "May the time we share today remind you of the strength found in faith.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-17",
+        "text": "We pray you find a word of hope to carry into the days ahead.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-18",
+        "text": "May this gathering encourage kindness, patience, and love in daily life.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-19",
+        "text": "Let this time renew your hope and strengthen your connection with God.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-20",
+        "text": "May you find a moment of stillness and encouragement here today.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
       }
     ],
     "closing": [
@@ -1498,6 +1718,81 @@
       {
         "id": "desc-close-15",
         "text": "Thanks for joining us. We are grateful to worship together.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-16",
+        "text": "We are thankful you joined us. Have a peaceful and hope-filled week.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-17",
+        "text": "May the days ahead bring opportunities to share kindness and grace.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-18",
+        "text": "Thank you for being with us. We hope to see you again soon.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-19",
+        "text": "Carry the hope of today into the moments and conversations ahead.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-20",
+        "text": "Until next time, may you be surrounded by peace and encouragement.",
         "backgroundIdeas": [
           "community",
           "hope",
