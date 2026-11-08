@@ -1,160 +1,1604 @@
 {
-  "schemaVersion": 1,
-  "purpose": "Approved copy library for rotating church livestream titles and descriptions. These are content assets only; integrate them into the existing OBS/YouTube/Facebook automation without changing the streaming workflow.",
-  "tokens": {
-    "{{date}}": "Full service date, formatted for the channel's locale.",
-    "{{shortDate}}": "Short service date.",
-    "{{churchName}}": "Configured church name; omit the token and surrounding punctuation if unset.",
-    "{{website}}": "Configured church website; omit the line if unset.",
-    "{{givingUrl}}": "Configured giving URL; omit the line if unset.",
-    "{{location}}": "Configured church location; omit the line if unset."
+  "schemaVersion": 2,
+  "purpose": "Modular, tagged copy library for automatically generated church livestream titles and descriptions. Content assets only; preserve the existing OBS/YouTube/Facebook streaming workflow.",
+  "selection": {
+    "mode": "deterministic-weighted-rotation",
+    "backgroundIdeaMatching": "When a trusted service type or topic is known, prefer entries whose backgroundIdeas overlap the supplied ideas. Keep general entries eligible as fallback.",
+    "serviceTypeMatching": "When serviceType is known, prefer matching entries and general entries. Never infer a special service type from the calendar or copy alone.",
+    "unknownContext": "When service details are unavailable, use general entries and the existing date-based rotation.",
+    "compatibility": "Avoid combining duplicate or contradictory ideas. Use one item from each description section; skip a section if no suitable item exists."
   },
-  "titleStyles": [
-    {
-      "id": "worship-invitation",
-      "weight": 3,
-      "templates": [
-        "Sunday Worship | {{date}}",
-        "Join Us for Worship | {{date}}",
-        "A Time of Worship and Fellowship | {{date}}",
-        "Gather With Us for Sunday Worship",
-        "Sunday Worship Service – {{shortDate}}"
+  "serviceContext": {
+    "acceptedFields": {
+      "serviceType": "Optional trusted value such as sunday, communion, baptism, youth, prayer, holiday, special, or general.",
+      "backgroundIdeas": "Optional array of trusted topic tags such as hope, gratitude, prayer, communion, baptism, youth, family, missions, worship, or reflection.",
+      "pastorName": "Optional exact pastor/speaker name from trusted configuration or service data.",
+      "sermonTitle": "Optional exact sermon title supplied by trusted service data.",
+      "scriptureReference": "Optional exact Scripture reference, only when explicitly supplied."
+    },
+    "rules": [
+      "All fields are optional. Missing values must not create blank labels, punctuation, or placeholders.",
+      "Never guess the service type, background idea, pastor, sermon title, or Scripture reference.",
+      "Use pastorName and sermonTitle exactly as supplied; do not embellish or rewrite them as facts.",
+      "Only include scriptureReference when explicitly supplied; do not infer a passage from the sermon title.",
+      "If a service has a known type or background idea, use it to filter or weight eligible copy entries; do not force every entry to match."
+    ]
+  },
+  "titleComponents": {
+    "leadIns": [
+      {
+        "id": "title-lead-01",
+        "text": "Finding Hope",
+        "backgroundIdeas": [
+          "hope",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-02",
+        "text": "Growing in Faith",
+        "backgroundIdeas": [
+          "faith",
+          "growth"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-03",
+        "text": "Together in Worship",
+        "backgroundIdeas": [
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-04",
+        "text": "A Place to Belong",
+        "backgroundIdeas": [
+          "community",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-05",
+        "text": "Faith for the Journey",
+        "backgroundIdeas": [
+          "faith",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-06",
+        "text": "A Time to Reflect",
+        "backgroundIdeas": [
+          "reflection",
+          "prayer"
+        ],
+        "serviceTypes": [
+          "prayer",
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-07",
+        "text": "Grace for Today",
+        "backgroundIdeas": [
+          "grace",
+          "hope"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-08",
+        "text": "Rooted in Faith",
+        "backgroundIdeas": [
+          "faith",
+          "growth"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-09",
+        "text": "A Heart of Gratitude",
+        "backgroundIdeas": [
+          "gratitude",
+          "thanksgiving"
+        ],
+        "serviceTypes": [
+          "thanksgiving",
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-10",
+        "text": "The Promise of Hope",
+        "backgroundIdeas": [
+          "hope",
+          "faith"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-11",
+        "text": "Come As You Are",
+        "backgroundIdeas": [
+          "welcome",
+          "community"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-12",
+        "text": "Worship With Us",
+        "backgroundIdeas": [
+          "worship",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-13",
+        "text": "Strength for Today",
+        "backgroundIdeas": [
+          "encouragement",
+          "faith"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-14",
+        "text": "A Moment of Prayer",
+        "backgroundIdeas": [
+          "prayer",
+          "reflection"
+        ],
+        "serviceTypes": [
+          "prayer",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-15",
+        "text": "Sharing the Good News",
+        "backgroundIdeas": [
+          "gospel",
+          "faith"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-16",
+        "text": "Faith in Every Season",
+        "backgroundIdeas": [
+          "faith",
+          "seasonal"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-17",
+        "text": "A Community of Faith",
+        "backgroundIdeas": [
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-18",
+        "text": "Renewed in Spirit",
+        "backgroundIdeas": [
+          "renewal",
+          "hope"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-19",
+        "text": "Remembering What Matters",
+        "backgroundIdeas": [
+          "reflection",
+          "faith"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-lead-20",
+        "text": "Celebrating New Life",
+        "backgroundIdeas": [
+          "new-life",
+          "hope"
+        ],
+        "serviceTypes": [
+          "easter",
+          "baptism",
+          "general"
+        ]
+      }
+    ],
+    "serviceLines": [
+      {
+        "id": "title-service-01",
+        "text": "Sunday Morning Worship",
+        "backgroundIdeas": [
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-02",
+        "text": "Join Us for Worship",
+        "backgroundIdeas": [
+          "worship",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-03",
+        "text": "Our Sunday Service",
+        "backgroundIdeas": [
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-04",
+        "text": "Worship and Fellowship",
+        "backgroundIdeas": [
+          "worship",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-05",
+        "text": "A Time in God's Word",
+        "backgroundIdeas": [
+          "scripture",
+          "learning"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-06",
+        "text": "A Time of Prayer",
+        "backgroundIdeas": [
+          "prayer",
+          "reflection"
+        ],
+        "serviceTypes": [
+          "prayer",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-07",
+        "text": "Communion Sunday",
+        "backgroundIdeas": [
+          "communion",
+          "remembrance"
+        ],
+        "serviceTypes": [
+          "communion"
+        ]
+      },
+      {
+        "id": "title-service-08",
+        "text": "A Celebration of Baptism",
+        "backgroundIdeas": [
+          "baptism",
+          "new-life"
+        ],
+        "serviceTypes": [
+          "baptism"
+        ]
+      },
+      {
+        "id": "title-service-09",
+        "text": "Youth Worship Gathering",
+        "backgroundIdeas": [
+          "youth",
+          "community"
+        ],
+        "serviceTypes": [
+          "youth"
+        ]
+      },
+      {
+        "id": "title-service-10",
+        "text": "Family Worship Service",
+        "backgroundIdeas": [
+          "family",
+          "community"
+        ],
+        "serviceTypes": [
+          "special",
+          "sunday"
+        ]
+      },
+      {
+        "id": "title-service-11",
+        "text": "Our Christmas Worship",
+        "backgroundIdeas": [
+          "christmas",
+          "seasonal"
+        ],
+        "serviceTypes": [
+          "holiday"
+        ]
+      },
+      {
+        "id": "title-service-12",
+        "text": "Easter Sunday Worship",
+        "backgroundIdeas": [
+          "easter",
+          "resurrection"
+        ],
+        "serviceTypes": [
+          "holiday"
+        ]
+      },
+      {
+        "id": "title-service-13",
+        "text": "A Thanksgiving Gathering",
+        "backgroundIdeas": [
+          "gratitude",
+          "thanksgiving"
+        ],
+        "serviceTypes": [
+          "holiday",
+          "special"
+        ]
+      },
+      {
+        "id": "title-service-14",
+        "text": "A Special Worship Service",
+        "backgroundIdeas": [
+          "worship",
+          "special"
+        ],
+        "serviceTypes": [
+          "special"
+        ]
+      },
+      {
+        "id": "title-service-15",
+        "text": "Gathering in Faith",
+        "backgroundIdeas": [
+          "faith",
+          "community"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-16",
+        "text": "Sunday Worship Live",
+        "backgroundIdeas": [
+          "worship",
+          "live"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-17",
+        "text": "A Service of Hope and Encouragement",
+        "backgroundIdeas": [
+          "hope",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-18",
+        "text": "Prayer and Reflection",
+        "backgroundIdeas": [
+          "prayer",
+          "reflection"
+        ],
+        "serviceTypes": [
+          "prayer",
+          "general"
+        ]
+      },
+      {
+        "id": "title-service-19",
+        "text": "Celebrating Together",
+        "backgroundIdeas": [
+          "celebration",
+          "community"
+        ],
+        "serviceTypes": [
+          "special",
+          "holiday"
+        ]
+      },
+      {
+        "id": "title-service-20",
+        "text": "Worship With Our Church Family",
+        "backgroundIdeas": [
+          "worship",
+          "family"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      }
+    ],
+    "sermonPatterns": [
+      {
+        "id": "sermon-title-prefix",
+        "format": "{{sermonTitle}} | Sunday Worship",
+        "backgroundIdeas": [
+          "sermon",
+          "scripture",
+          "learning"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "sermon-title-label",
+        "format": "Sermon: {{sermonTitle}}",
+        "backgroundIdeas": [
+          "sermon",
+          "scripture",
+          "learning"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      },
+      {
+        "id": "sermon-title-and-service",
+        "format": "{{sermonTitle}} – Sunday Service",
+        "backgroundIdeas": [
+          "sermon",
+          "scripture",
+          "learning"
+        ],
+        "serviceTypes": [
+          "sunday",
+          "general"
+        ]
+      }
+    ],
+    "pastorPatterns": [
+      {
+        "id": "pastor-name-optional",
+        "format": "with {{pastorName}}",
+        "placement": "description-speaker-block-only",
+        "backgroundIdeas": [
+          "pastor",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      }
+    ],
+    "dateSuffixes": [
+      {
+        "id": "date-full",
+        "format": "| {{date}}",
+        "backgroundIdeas": [
+          "date"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "date-short",
+        "format": "| {{shortDate}}",
+        "backgroundIdeas": [
+          "date"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "no-date",
+        "format": "",
+        "backgroundIdeas": [
+          "date"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      }
+    ]
+  },
+  "descriptionSections": {
+    "opening": [
+      {
+        "id": "desc-open-01",
+        "text": "Welcome! We're glad you're joining us for worship today.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-02",
+        "text": "Thank you for being here. We're grateful to share this time with you.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-03",
+        "text": "Wherever you're watching from, you are welcome here.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-04",
+        "text": "Take a moment to settle in and join us for today's gathering.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-05",
+        "text": "It's good to gather together in faith. Welcome!",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-06",
+        "text": "We're glad you've made time to be with us today.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-07",
+        "text": "Welcome to our church community. We're happy you're here.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-08",
+        "text": "Join us as we come together for worship, prayer, and fellowship.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-09",
+        "text": "Thank you for tuning in. We hope today's service is meaningful to you.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-10",
+        "text": "A new opportunity to worship and grow in faith is here. Welcome.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-11",
+        "text": "We're thankful to have you joining us, wherever you may be.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-12",
+        "text": "Come as you are and be part of today's time of worship.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-13",
+        "text": "We're glad you can be part of our gathering today.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-14",
+        "text": "Set aside a few moments for worship and reflection. Welcome.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-open-15",
+        "text": "Welcome, friends. It's a blessing to gather together.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      }
+    ],
+    "invitation": [
+      {
+        "id": "desc-invite-01",
+        "text": "We invite you to worship along with us and take part in this time together.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-02",
+        "text": "Whether this is your first visit or you join us each week, we're glad you're here.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-03",
+        "text": "Feel free to share this livestream with someone who may want to join us.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-04",
+        "text": "Wherever life has taken you this week, there's room to pause and reconnect here.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-05",
+        "text": "Join in as you're comfortable, and know that you are welcome among us.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-06",
+        "text": "If you're visiting, we hope you'll consider joining us in person sometime.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-07",
+        "text": "Let's take this time to encourage one another and grow together.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-08",
+        "text": "You are invited to listen, reflect, pray, and worship with us.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-09",
+        "text": "We hope you'll feel connected to our church family through today's service.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-10",
+        "text": "Invite a friend or family member to share this time with you.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-11",
+        "text": "Make yourself at home and join us in this shared time of faith.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-12",
+        "text": "We welcome everyone seeking community, encouragement, or a place to worship.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-13",
+        "text": "May this gathering offer a moment of connection in your day.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-14",
+        "text": "Join us with an open heart as we share in worship together.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-15",
+        "text": "Thank you for being part of this community, online and beyond.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      }
+    ],
+    "encouragement": [
+      {
+        "id": "desc-encourage-01",
+        "text": "May this time strengthen your faith and encourage you for the week ahead.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-02",
+        "text": "We hope today's worship brings peace, hope, and renewed perspective.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-03",
+        "text": "May you find encouragement in the message and in the fellowship we share.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-04",
+        "text": "Together, we make space for prayer, gratitude, and the hope of faith.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-05",
+        "text": "Whatever this week holds, may you be reminded that you are not alone.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-06",
+        "text": "We pray this gathering brings comfort and encouragement to your heart.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-07",
+        "text": "May the words, music, and prayers shared today stay with you throughout the week.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-08",
+        "text": "Take a little time to reflect on the things that matter most.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-09",
+        "text": "May our time together renew your spirit and deepen your sense of community.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-10",
+        "text": "We hope you leave this service with a renewed sense of hope.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-11",
+        "text": "May God's grace meet you in the joys and challenges of everyday life.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-12",
+        "text": "Let this be a moment to pause, give thanks, and remember what is good.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-13",
+        "text": "May today's gathering help you take another step in your journey of faith.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-14",
+        "text": "We are grateful for the hope and encouragement found in worshiping together.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-encourage-15",
+        "text": "May this time of prayer and reflection bring peace to your day.",
+        "backgroundIdeas": [
+          "hope",
+          "faith",
+          "prayer",
+          "reflection",
+          "encouragement"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "prayer",
+          "special"
+        ]
+      }
+    ],
+    "closing": [
+      {
+        "id": "desc-close-01",
+        "text": "Thank you for worshiping with us. We hope you have a meaningful week.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-02",
+        "text": "If today's service encouraged you, consider sharing it with someone.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-03",
+        "text": "We're glad you're part of this community. You are always welcome.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-04",
+        "text": "May you carry the encouragement of this gathering into the week ahead.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-05",
+        "text": "Thank you for joining us online. We look forward to gathering again.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-06",
+        "text": "Stay connected, and we hope to worship with you again soon.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-07",
+        "text": "May peace and grace be with you throughout the coming week.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-08",
+        "text": "Thank you for spending this time with our church family.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-09",
+        "text": "We appreciate you being here. Have a blessed week.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-10",
+        "text": "Until we gather again, may you find strength and hope for each day.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-11",
+        "text": "You're welcome to join us again next time, online or in person.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-12",
+        "text": "Thank you for being part of today's service and our wider community.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-13",
+        "text": "We hope today's time together has been a blessing to you.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-14",
+        "text": "Go in peace, and carry the spirit of community with you.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-15",
+        "text": "Thanks for joining us. We are grateful to worship together.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      }
+    ]
+  },
+  "serviceSpecificBlocks": {
+    "sermon": {
+      "includeWhen": "sermonTitle is present",
+      "template": "Today's message: “{{sermonTitle}}”",
+      "backgroundIdeas": [
+        "sermon",
+        "scripture",
+        "learning"
+      ],
+      "rules": [
+        "Use the exact supplied sermon title.",
+        "Do not invent a summary or claim what the sermon teaches."
       ]
     },
-    {
-      "id": "faith-and-encouragement",
-      "weight": 3,
-      "templates": [
-        "A Moment for Faith, Hope, and Worship",
-        "Growing Together in Faith | Sunday Worship",
-        "A Time to Pause, Pray, and Worship",
-        "Finding Encouragement Through Worship",
-        "Faith for the Journey | Sunday Worship"
+    "speaker": {
+      "includeWhen": "pastorName is present",
+      "template": "Today's message is shared by {{pastorName}}.",
+      "backgroundIdeas": [
+        "pastor",
+        "community"
+      ],
+      "rules": [
+        "Use the exact supplied name and configured role if one exists.",
+        "Do not add a title or role that is not supplied."
       ]
     },
-    {
-      "id": "community",
-      "weight": 2,
-      "templates": [
-        "Worship Together | {{date}}",
-        "Gathering in Faith and Community",
-        "You're Welcome Here | Sunday Worship",
-        "One Church, Together in Worship",
-        "Sunday Fellowship and Worship | {{shortDate}}"
+    "scripture": {
+      "includeWhen": "scriptureReference is present",
+      "template": "Scripture: {{scriptureReference}}",
+      "backgroundIdeas": [
+        "scripture",
+        "learning"
+      ],
+      "rules": [
+        "Use only the exact supplied reference."
       ]
     },
-    {
-      "id": "traditional",
-      "weight": 2,
-      "templates": [
-        "Sunday Morning Worship Service | {{date}}",
-        "Lord's Day Worship | {{shortDate}}",
-        "Sunday Service – {{date}}",
-        "Weekly Worship Gathering",
-        "Sunday Worship and Message | {{shortDate}}"
-      ]
-    },
-    {
-      "id": "reflection",
-      "weight": 2,
-      "templates": [
-        "A Time of Reflection and Worship",
-        "Pause, Reflect, and Worship With Us",
-        "A New Week, A Time to Worship",
-        "Come As You Are | Sunday Worship",
-        "An Hour Set Apart for Worship"
-      ]
-    },
-    {
-      "id": "seasonal",
-      "weight": 2,
-      "templates": [
-        "A Season of Gratitude | Sunday Worship",
-        "The Hope of Christmas | Worship Together",
-        "Easter Sunday Celebration | {{date}}",
-        "Remembering the Promise | Sunday Worship",
-        "A New Season of Faith | {{shortDate}}"
-      ]
-    },
-    {
-      "id": "simple-live",
-      "weight": 1,
-      "templates": [
-        "We're Live | Sunday Worship",
-        "Live Sunday Worship Service",
-        "Sunday Worship Is Underway",
-        "Join Our Sunday Service Live",
-        "Live Worship | {{date}}"
+    "serviceType": {
+      "includeWhen": "serviceType is a known non-general value",
+      "template": "Service: {{serviceTypeLabel}}",
+      "rules": [
+        "Use only a configured, trusted service type label."
       ]
     }
-  ],
-  "descriptionOpeners": [
-    "Welcome! We're glad you're joining us for worship. Wherever you're watching from, we invite you to take part in this time of worship, prayer, and reflection.",
-    "Thank you for being here. We're gathering for a time of worship and fellowship, and we're grateful you can join us online.",
-    "Set aside a few moments to worship, reflect, and reconnect. We're glad to share this service with you.",
-    "Whether you're watching from home or joining us while you're away, you are welcome here. Thank you for being part of today's service.",
-    "We're glad you've joined our church community today. May this time of worship bring encouragement and help prepare your heart for the week ahead.",
-    "Welcome to our Sunday gathering. Join us as we come together in worship, prayer, and the shared life of faith.",
-    "It's good to worship together. Thank you for spending part of your day with us; we're grateful to have you with us online.",
-    "Take a breath, settle in, and join us for worship. We hope today's gathering is a meaningful part of your day.",
-    "Wherever this finds you today, we're thankful you're here. Join our community for worship and a time of reflection.",
-    "Thanks for tuning in. We invite you to participate, reflect, and worship along with us.",
-    "A new week is an opportunity to gather, give thanks, and grow in faith. We're glad you're joining us.",
-    "Welcome, friends. We're grateful for the opportunity to worship together, even when we're joining from different places.",
-    "Join us for today's worship service. We hope this time together offers encouragement, connection, and space for reflection.",
-    "We're happy to have you with us. Thank you for making this gathering part of your day.",
-    "Come and be part of our worship today. Whether this is your first time watching or you join us each week, welcome."
-  ],
-  "descriptionClosers": [
-    "If this service encouraged you, consider sharing it with someone who may appreciate it.",
-    "Thank you for worshiping with us. We hope you have a meaningful week.",
-    "We're glad you're part of this community. You are always welcome to join us again.",
-    "May you carry the encouragement of this time with you throughout the week.",
-    "Thanks for being with us today. We look forward to gathering with you again."
-  ],
+  },
   "seasonalOverlays": [
     {
       "id": "new-year",
       "months": [
         1
       ],
-      "keywords": [
-        "new beginnings",
+      "backgroundIdeas": [
+        "new-beginnings",
         "renewal",
-        "hope",
-        "the year ahead"
+        "hope"
       ],
       "note": "Use sparingly; do not imply a specific sermon topic."
     },
     {
       "id": "lent",
-      "rule": "From Ash Wednesday through the day before Easter Sunday; calculate Easter Sunday for the service year.",
-      "keywords": [
+      "rule": "Ash Wednesday through the day before Easter Sunday; calculate Easter for the service year.",
+      "backgroundIdeas": [
+        "lent",
         "reflection",
         "prayer",
-        "preparation",
-        "the journey toward Easter"
+        "preparation"
       ],
       "note": "Use a quiet, reflective tone."
     },
     {
       "id": "easter",
       "rule": "Easter Sunday only, calculated for the service year.",
-      "keywords": [
-        "Easter",
+      "backgroundIdeas": [
+        "easter",
         "resurrection",
         "hope",
-        "new life"
+        "new-life"
       ],
       "note": "Use explicit Easter wording only on Easter Sunday."
     },
     {
       "id": "pentecost",
       "rule": "Pentecost Sunday, 49 days after Easter Sunday.",
-      "keywords": [
-        "Pentecost",
-        "the Spirit",
-        "the life of the church"
+      "backgroundIdeas": [
+        "pentecost",
+        "holy-spirit",
+        "church"
       ],
       "note": "Use only when the date matches."
     },
@@ -165,45 +1609,42 @@
         7,
         8
       ],
-      "keywords": [
+      "backgroundIdeas": [
         "community",
         "fellowship",
-        "worship together",
-        "faith through every season"
+        "worship"
       ],
-      "note": "Keep the language broadly welcoming."
+      "note": "Keep language broadly welcoming."
     },
     {
       "id": "thanksgiving",
-      "rule": "Thanksgiving week in the United States; use the fourth Thursday of November as the anchor.",
-      "keywords": [
+      "rule": "Thanksgiving week in the United States; use the fourth Thursday of November as anchor.",
+      "backgroundIdeas": [
         "gratitude",
-        "thanksgiving",
-        "giving thanks"
+        "thanksgiving"
       ],
       "note": "Do not imply a special Thanksgiving service unless configured."
     },
     {
       "id": "advent",
       "rule": "The four Sundays before Christmas Day.",
-      "keywords": [
-        "Advent",
-        "expectation",
+      "backgroundIdeas": [
+        "advent",
         "hope",
         "peace",
         "joy",
         "love"
       ],
-      "note": "Use Advent language only on the matching Sundays."
+      "note": "Use Advent language only on matching Sundays."
     },
     {
       "id": "christmas",
       "rule": "December 24 and December 25.",
-      "keywords": [
-        "Christmas",
-        "celebration",
-        "the birth of Jesus",
-        "peace and hope"
+      "backgroundIdeas": [
+        "christmas",
+        "incarnation",
+        "peace",
+        "hope"
       ],
       "note": "Do not label an ordinary December Sunday a Christmas service."
     }
@@ -214,13 +1655,29 @@
     "{{website}}",
     "Giving: {{givingUrl}}"
   ],
+  "tokens": {
+    "{{date}}": "Full service date, formatted for the channel's locale.",
+    "{{shortDate}}": "Short service date.",
+    "{{churchName}}": "Configured church name; omit if unset.",
+    "{{website}}": "Configured church website; omit the line if unset.",
+    "{{givingUrl}}": "Configured giving URL; omit the line if unset.",
+    "{{location}}": "Configured church location; omit the line if unset.",
+    "{{pastorName}}": "Exact pastor/speaker name from trusted service data; omit if unset.",
+    "{{sermonTitle}}": "Exact sermon title from trusted service data; omit if unset.",
+    "{{scriptureReference}}": "Exact Scripture reference from trusted service data; omit if unset.",
+    "{{serviceTypeLabel}}": "Human-readable label mapped from a trusted serviceType."
+  },
   "safetyRules": [
-    "Never invent a sermon title, speaker, Bible passage, service type, event, location, website, giving link, or church name.",
-    "Use seasonal language only when the service date actually matches the defined season or holiday.",
-    "Do not call an ordinary service a communion, youth, guest-speaker, Easter, or Christmas service unless that fact is provided by an existing trusted data source.",
-    "Remove unresolved tokens and any empty lines they leave behind.",
-    "Keep titles at or below YouTube's 100-character limit.",
+    "Never invent sermon titles, speakers, Scripture references, service types, event details, church details, or links.",
+    "Every selectable title and description component must include backgroundIdeas tags; preserve tags when adding new copy.",
+    "When serviceType or backgroundIdeas are known, filter or weight eligible components using those tags; keep general content available as fallback.",
+    "Do not combine incompatible, contradictory, or redundant components.",
+    "Include sermon, speaker, Scripture, and service-specific blocks only when the corresponding trusted value exists.",
+    "Use supplied pastorName, sermonTitle, and scriptureReference exactly; do not fabricate summaries or roles.",
+    "Use seasonal language only when the service date matches the defined calendar rule.",
+    "Remove unresolved tokens and any empty lines or punctuation they leave behind.",
+    "Keep titles at or below YouTube's 100-character limit; shorten by dropping optional date or service suffix before truncating meaningful sermon titles.",
     "Keep descriptions concise, readable, and free of repeated calls to action.",
-    "Do not use emojis or hashtags by default; allow them only if the church's existing style already uses them."
+    "Do not use emojis or hashtags by default."
   ]
 }
