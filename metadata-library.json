@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Approved copy library for rotating church livestream titles and descriptions. These are content assets only; integrate them into the existing OBS/YouTube/Facebook automation without changing the streaming workflow.",
+  "tokens": {
+    "{{date}}": "Full service date, formatted for the channel's locale.",
+    "{{shortDate}}": "Short service date.",
+    "{{churchName}}": "Configured church name; omit the token and surrounding punctuation if unset.",
+    "{{website}}": "Configured church website; omit the line if unset.",
+    "{{givingUrl}}": "Configured giving URL; omit the line if unset.",
+    "{{location}}": "Configured church location; omit the line if unset."
+  },
+  "titleStyles": [
+    {
+      "id": "worship-invitation",
+      "weight": 3,
+      "templates": [
+        "Sunday Worship | {{date}}",
+        "Join Us for Worship | {{date}}",
+        "A Time of Worship and Fellowship | {{date}}",
+        "Gather With Us for Sunday Worship",
+        "Sunday Worship Service – {{shortDate}}"
+      ]
+    },
+    {
+      "id": "faith-and-encouragement",
+      "weight": 3,
+      "templates": [
+        "A Moment for Faith, Hope, and Worship",
+        "Growing Together in Faith | Sunday Worship",
+        "A Time to Pause, Pray, and Worship",
+        "Finding Encouragement Through Worship",
+        "Faith for the Journey | Sunday Worship"
+      ]
+    },
+    {
+      "id": "community",
+      "weight": 2,
+      "templates": [
+        "Worship Together | {{date}}",
+        "Gathering in Faith and Community",
+        "You're Welcome Here | Sunday Worship",
+        "One Church, Together in Worship",
+        "Sunday Fellowship and Worship | {{shortDate}}"
+      ]
+    },
+    {
+      "id": "traditional",
+      "weight": 2,
+      "templates": [
+        "Sunday Morning Worship Service | {{date}}",
+        "Lord's Day Worship | {{shortDate}}",
+        "Sunday Service – {{date}}",
+        "Weekly Worship Gathering",
+        "Sunday Worship and Message | {{shortDate}}"
+      ]
+    },
+    {
+      "id": "reflection",
+      "weight": 2,
+      "templates": [
+        "A Time of Reflection and Worship",
+        "Pause, Reflect, and Worship With Us",
+        "A New Week, A Time to Worship",
+        "Come As You Are | Sunday Worship",
+        "An Hour Set Apart for Worship"
+      ]
+    },
+    {
+      "id": "seasonal",
+      "weight": 2,
+      "templates": [
+        "A Season of Gratitude | Sunday Worship",
+        "The Hope of Christmas | Worship Together",
+        "Easter Sunday Celebration | {{date}}",
+        "Remembering the Promise | Sunday Worship",
+        "A New Season of Faith | {{shortDate}}"
+      ]
+    },
+    {
+      "id": "simple-live",
+      "weight": 1,
+      "templates": [
+        "We're Live | Sunday Worship",
+        "Live Sunday Worship Service",
+        "Sunday Worship Is Underway",
+        "Join Our Sunday Service Live",
+        "Live Worship | {{date}}"
+      ]
+    }
+  ],
+  "descriptionOpeners": [
+    "Welcome! We're glad you're joining us for worship. Wherever you're watching from, we invite you to take part in this time of worship, prayer, and reflection.",
+    "Thank you for being here. We're gathering for a time of worship and fellowship, and we're grateful you can join us online.",
+    "Set aside a few moments to worship, reflect, and reconnect. We're glad to share this service with you.",
+    "Whether you're watching from home or joining us while you're away, you are welcome here. Thank you for being part of today's service.",
+    "We're glad you've joined our church community today. May this time of worship bring encouragement and help prepare your heart for the week ahead.",
+    "Welcome to our Sunday gathering. Join us as we come together in worship, prayer, and the shared life of faith.",
+    "It's good to worship together. Thank you for spending part of your day with us; we're grateful to have you with us online.",
+    "Take a breath, settle in, and join us for worship. We hope today's gathering is a meaningful part of your day.",
+    "Wherever this finds you today, we're thankful you're here. Join our community for worship and a time of reflection.",
+    "Thanks for tuning in. We invite you to participate, reflect, and worship along with us.",
+    "A new week is an opportunity to gather, give thanks, and grow in faith. We're glad you're joining us.",
+    "Welcome, friends. We're grateful for the opportunity to worship together, even when we're joining from different places.",
+    "Join us for today's worship service. We hope this time together offers encouragement, connection, and space for reflection.",
+    "We're happy to have you with us. Thank you for making this gathering part of your day.",
+    "Come and be part of our worship today. Whether this is your first time watching or you join us each week, welcome."
+  ],
+  "descriptionClosers": [
+    "If this service encouraged you, consider sharing it with someone who may appreciate it.",
+    "Thank you for worshiping with us. We hope you have a meaningful week.",
+    "We're glad you're part of this community. You are always welcome to join us again.",
+    "May you carry the encouragement of this time with you throughout the week.",
+    "Thanks for being with us today. We look forward to gathering with you again."
+  ],
+  "seasonalOverlays": [
+    {
+      "id": "new-year",
+      "months": [
+        1
+      ],
+      "keywords": [
+        "new beginnings",
+        "renewal",
+        "hope",
+        "the year ahead"
+      ],
+      "note": "Use sparingly; do not imply a specific sermon topic."
+    },
+    {
+      "id": "lent",
+      "rule": "From Ash Wednesday through the day before Easter Sunday; calculate Easter Sunday for the service year.",
+      "keywords": [
+        "reflection",
+        "prayer",
+        "preparation",
+        "the journey toward Easter"
+      ],
+      "note": "Use a quiet, reflective tone."
+    },
+    {
+      "id": "easter",
+      "rule": "Easter Sunday only, calculated for the service year.",
+      "keywords": [
+        "Easter",
+        "resurrection",
+        "hope",
+        "new life"
+      ],
+      "note": "Use explicit Easter wording only on Easter Sunday."
+    },
+    {
+      "id": "pentecost",
+      "rule": "Pentecost Sunday, 49 days after Easter Sunday.",
+      "keywords": [
+        "Pentecost",
+        "the Spirit",
+        "the life of the church"
+      ],
+      "note": "Use only when the date matches."
+    },
+    {
+      "id": "summer",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "keywords": [
+        "community",
+        "fellowship",
+        "worship together",
+        "faith through every season"
+      ],
+      "note": "Keep the language broadly welcoming."
+    },
+    {
+      "id": "thanksgiving",
+      "rule": "Thanksgiving week in the United States; use the fourth Thursday of November as the anchor.",
+      "keywords": [
+        "gratitude",
+        "thanksgiving",
+        "giving thanks"
+      ],
+      "note": "Do not imply a special Thanksgiving service unless configured."
+    },
+    {
+      "id": "advent",
+      "rule": "The four Sundays before Christmas Day.",
+      "keywords": [
+        "Advent",
+        "expectation",
+        "hope",
+        "peace",
+        "joy",
+        "love"
+      ],
+      "note": "Use Advent language only on the matching Sundays."
+    },
+    {
+      "id": "christmas",
+      "rule": "December 24 and December 25.",
+      "keywords": [
+        "Christmas",
+        "celebration",
+        "the birth of Jesus",
+        "peace and hope"
+      ],
+      "note": "Do not label an ordinary December Sunday a Christmas service."
+    }
+  ],
+  "permanentDescriptionFooter": [
+    "{{churchName}}",
+    "{{location}}",
+    "{{website}}",
+    "Giving: {{givingUrl}}"
+  ],
+  "safetyRules": [
+    "Never invent a sermon title, speaker, Bible passage, service type, event, location, website, giving link, or church name.",
+    "Use seasonal language only when the service date actually matches the defined season or holiday.",
+    "Do not call an ordinary service a communion, youth, guest-speaker, Easter, or Christmas service unless that fact is provided by an existing trusted data source.",
+    "Remove unresolved tokens and any empty lines they leave behind.",
+    "Keep titles at or below YouTube's 100-character limit.",
+    "Keep descriptions concise, readable, and free of repeated calls to action.",
+    "Do not use emojis or hashtags by default; allow them only if the church's existing style already uses them."
+  ]
+}
