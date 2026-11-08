@@ -1974,5 +1974,41 @@
     "Keep titles at or below YouTube's 100-character limit; shorten by dropping optional date or service suffix before truncating meaningful sermon titles.",
     "Keep descriptions concise, readable, and free of repeated calls to action.",
     "Do not use emojis or hashtags by default."
-  ]
+  ],
+  "doctrineProfile": {
+    "tradition": "Apostolic Pentecostal (Oneness)",
+    "priority": "All generated copy must remain consistent with the church's Apostolic Pentecostal Oneness belief. Do not introduce Trinitarian or other conflicting theological language.",
+    "coreGuardrails": [
+      "Affirm one God; do not describe God as three separate, distinct, co-equal persons.",
+      "Do not use wording such as 'three persons of the Trinity', 'God the Son', or 'the third person of the Trinity'.",
+      "Do not frame Father, Son, and Holy Spirit as three separate divine persons. If these biblical terms are used, use only wording consistent with the Oneness understanding and the church's approved teaching.",
+      "Do not add theological explanations, doctrinal claims, salvation formulas, baptism instructions, or statements about tongues/holiness unless the exact teaching has been approved by the church or supplied in trusted configuration.",
+      "Use neutral, broadly compatible Christian wording when a doctrinal detail is not necessary.",
+      "Do not quote, paraphrase, or attribute a doctrinal position to the church unless it is present in approved church material.",
+      "Do not infer doctrine from generic seasonal, worship, or Scripture-related tags."
+    ],
+    "forbiddenConceptsAndPhrasing": [
+      "Trinity described as three distinct persons",
+      "three co-equal divine persons",
+      "God the Son as a separate divine person",
+      "Holy Spirit described as the third person of the Trinity",
+      "any claim that divides God into multiple divine beings or persons"
+    ],
+    "preferredLanguage": [
+      "one God",
+      "Jesus Christ",
+      "the Lord",
+      "the presence of God",
+      "the Holy Spirit",
+      "God's Word",
+      "worship, prayer, faith, grace, hope, and fellowship"
+    ],
+    "implementationRules": [
+      "Apply this profile to every title component, description component, seasonal overlay, optional sermon/speaker block, and any generated transition text.",
+      "Treat backgroundIdeas tags as topical metadata only; tags never authorize doctrinal claims.",
+      "Do not assume the exact wording of the local church's Articles of Faith or expand this profile beyond the guardrails above.",
+      "If approved church doctrine text is later supplied, use it as the authority for any more specific doctrinal copy.",
+      "Add tests that scan all library text and assembled outputs for explicitly disallowed Trinitarian phrasing and review flagged theological language."
+    ]
+  }
 }
