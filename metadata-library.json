@@ -869,6 +869,20 @@
           "sunday",
           "special"
         ]
+      },
+      {
+        "id": "desc-open-20",
+        "text": "It's a joy to share this time of worship with you.",
+        "backgroundIdeas": [
+          "welcome",
+          "worship",
+          "community"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
       }
     ],
     "invitation": [
@@ -1127,6 +1141,20 @@
       {
         "id": "desc-invite-19",
         "text": "Share the livestream so others can be part of today's gathering.",
+        "backgroundIdeas": [
+          "welcome",
+          "community",
+          "fellowship"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-invite-20",
+        "text": "Let us come together in faith, even across the miles.",
         "backgroundIdeas": [
           "welcome",
           "community",
@@ -1734,6 +1762,21 @@
       {
         "id": "desc-close-19",
         "text": "Carry the hope of today into the moments and conversations ahead.",
+        "backgroundIdeas": [
+          "community",
+          "hope",
+          "faith",
+          "welcome"
+        ],
+        "serviceTypes": [
+          "general",
+          "sunday",
+          "special"
+        ]
+      },
+      {
+        "id": "desc-close-20",
+        "text": "Until next time, may you be surrounded by peace and encouragement.",
         "backgroundIdeas": [
           "community",
           "hope",
